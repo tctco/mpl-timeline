@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mpl-timeline"
+version = "0.4.0"
+description = "Composable, collision-aware timelines for Matplotlib"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "mpl-timeline contributors" }]
+keywords = ["matplotlib", "timeline", "visualization", "scientific-figures"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = ["matplotlib>=3.8", "numpy>=1.26", "seaborn>=0.13"]
+
+[project.optional-dependencies]
+image = ["pillow>=10"]
+rdkit = ["rdkit>=2024.3", "svgpath2mpl>=1.0"]
+dev = ["pillow>=10", "pytest>=8", "rdkit>=2024.3", "svgpath2mpl>=1.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mpl_timeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]

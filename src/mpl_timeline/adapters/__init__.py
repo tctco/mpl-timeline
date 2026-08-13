@@ -1,0 +1,2 @@
+"""Optional domain adapters."""
+
